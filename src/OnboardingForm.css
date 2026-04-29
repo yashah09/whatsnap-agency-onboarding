@@ -1,0 +1,340 @@
+.ws-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: #FAFAFA; /* Light high-end background to match the site */
+  z-index: 10000;
+  overflow-y: auto;
+  color: #0A0A0A;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  padding: 0; 
+}
+
+.ws-container {
+  max-width: 800px;
+  margin: 0 auto;
+  background-color: #FFFFFF;
+  position: relative;
+  min-height: 100vh;
+  border-left: 1px solid #E5E5E5;
+  border-right: 1px solid #E5E5E5;
+  padding: 80px 64px;
+}
+
+.ws-close {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  background: transparent;
+  border: none;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #737373;
+  cursor: pointer;
+  transition: all 0.2s;
+  z-index: 10;
+}
+
+.ws-close:hover { color: #0A0A0A; }
+
+.ws-header {
+  padding-bottom: 48px;
+  border-bottom: 2px solid #0A0A0A;
+  margin-bottom: 64px;
+}
+
+.ws-header h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.8rem;
+  font-weight: 400;
+  color: #0A0A0A;
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+
+.ws-header p {
+  color: #737373;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.ws-section { margin-bottom: 80px; }
+
+.ws-section-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: #0A0A0A;
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+
+.ws-helper-text {
+  color: #737373;
+  font-size: 0.95rem;
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+/* Service Selector Grid */
+.ws-services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.ws-service-card {
+  background: transparent;
+  border: 1px solid #E5E5E5;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.ws-service-card:hover { border-color: #0A0A0A; }
+
+.ws-service-card.selected {
+  border-color: #0A0A0A;
+  background: #0A0A0A;
+  color: #FFFFFF;
+}
+
+.ws-indicator { color: #A3A3A3; }
+.ws-service-card.selected .ws-indicator { color: #FFFFFF; }
+
+.ws-service-card span {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: inherit;
+}
+
+/* Batches */
+.ws-batch {
+  margin-top: 64px;
+  padding-top: 48px;
+  border-top: 1px solid #E5E5E5;
+}
+
+.ws-batch-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #737373;
+  margin-bottom: 32px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Form Groups */
+.ws-form-group {
+  margin-bottom: 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ws-form-group label {
+  font-weight: 600;
+  color: #0A0A0A;
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.ws-form-group .ws-helper-text {
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+  color: #737373;
+}
+
+.ws-req { color: #0A0A0A; margin-left: 4px; }
+
+/* Inputs */
+.ws-input, .ws-textarea {
+  background: transparent;
+  border: 1px solid #E5E5E5;
+  padding: 20px;
+  color: #0A0A0A;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.ws-textarea { min-height: 120px; resize: vertical; }
+
+.ws-input:focus, .ws-textarea:focus {
+  outline: none;
+  border-color: #0A0A0A;
+  background: #FAFAFA;
+}
+
+/* Checkboxes & Radios */
+.ws-workflow-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 32px;
+  border: 1px solid #E5E5E5;
+  border-bottom: none;
+}
+
+.ws-workflow-item {
+  display: flex;
+  gap: 20px;
+  padding: 24px;
+  background: transparent;
+  border-bottom: 1px solid #E5E5E5;
+  cursor: pointer;
+  transition: all 0.2s;
+  align-items: flex-start;
+}
+
+.ws-workflow-item:hover { background: #FAFAFA; }
+.ws-workflow-item.selected { background: #FAFAFA; border-left: 4px solid #0A0A0A; padding-left: 20px; }
+
+.ws-workflow-checkbox {
+  width: 20px;
+  height: 20px;
+  border: 1px solid #A3A3A3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: all 0.2s;
+}
+
+.ws-workflow-item.selected .ws-workflow-checkbox {
+  background: #0A0A0A;
+  border-color: #0A0A0A;
+  color: #FFFFFF;
+}
+
+.ws-workflow-content h4 {
+  color: #0A0A0A;
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.ws-workflow-content p {
+  color: #737373;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.ws-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ws-radio-label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #0A0A0A;
+}
+
+.ws-radio-input {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid #A3A3A3;
+  border-radius: 50%;
+  margin: 0;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.ws-radio-input:checked { border-color: #0A0A0A; }
+
+.ws-radio-input:checked::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  background: #0A0A0A;
+  border-radius: 50%;
+}
+
+/* Callout Box */
+.ws-callout {
+  background: #FAFAFA;
+  border-left: 2px solid #0A0A0A;
+  padding: 24px;
+  margin-top: 24px;
+}
+
+.ws-callout p {
+  color: #52525B;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Submit */
+.ws-footer {
+  margin-top: 80px;
+  padding-top: 64px;
+  border-top: 2px solid #0A0A0A;
+}
+
+.ws-submit-btn {
+  width: 100%;
+  padding: 24px;
+  background: #0A0A0A;
+  color: #FFFFFF;
+  border: none;
+  font-size: 1.15rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 48px;
+}
+
+.ws-submit-btn:hover { background: #27272A; }
+
+/* Success State */
+.ws-success-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 20px;
+}
+
+.ws-success-icon {
+  color: #0A0A0A;
+  margin-bottom: 40px;
+}
+
+.ws-success-state h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.8rem;
+  font-weight: 400;
+  color: #0A0A0A;
+  margin-bottom: 24px;
+  letter-spacing: -0.02em;
+}
+
+.ws-success-state p {
+  color: #737373;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  max-width: 480px;
+}
